@@ -3,18 +3,34 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 from torchvision.models import mobilenet_v3_small
+import argparse
 
 from utils.mobilenet_type_dataset import MobileNetTypeDataset
 from utils.type_dataset import FORMES
 
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "--data-dir",
+    type=str,
+    default="data/type_300"
+)
+
+args = parser.parse_args()
 
 device = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
 
 # Charger les images de test
+# test_dataset = MobileNetTypeDataset(
+#     "data/type_300",
+#     "test",
+#     image_size=160
+# )
+
 test_dataset = MobileNetTypeDataset(
-    "data/type_300",
+    args.data_dir,
     "test",
     image_size=160
 )
