@@ -67,3 +67,8 @@ logs/
 # OS
 Thumbs.db
 .DS_Store
+
+# Windows metadata
+*:Zone.Identifier
+# Editor backups
+*.save
