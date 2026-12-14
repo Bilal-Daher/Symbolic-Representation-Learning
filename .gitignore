@@ -72,3 +72,4 @@ Thumbs.db
 *:Zone.Identifier
 # Editor backups
 *.save
+*.md.save
